@@ -198,3 +198,6 @@ dl + .nota { margin-top: 1rem; }
 
 /* Presentación debajo del nombre */
 header .titulo { margin-bottom: .5rem; font-family: "JetBrains Mono", monospace; font-size: 1.05rem; color: #ffb066; }
+
+/* Frase debajo del título Proyectos */
+.entrada { margin: -12px 0 30px; font-size: 18px; color: var(--suave); }
