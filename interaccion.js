@@ -3,21 +3,59 @@
 const buscar = id => document.getElementById(id);
 const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// 0) Cursos: arma la lista con lo que está en datos.js.
-buscar('cursos').append(...CURSOS.map(curso => {
-  const renglon = document.createElement('li');
-  const nombre = document.createElement('strong');
-  nombre.textContent = curso.nombre;
-  renglon.append(nombre);
-  if (curso.lugar) renglon.append(curso.lugar);
-  if (curso.foto) {
-    const enlace = document.createElement('a');
-    enlace.href = curso.foto;
-    enlace.textContent = 'Ver certificado';
-    renglon.append(enlace);
+// 0) Cursos: arma las tarjetas con lo que está en datos.js. Las que tienen foto se abren en grande.
+{
+  const visor = buscar('visor');
+  const conFoto = CURSOS.filter(c => c.foto);
+  let actual = 0;
+  const mostrar = i => {
+    actual = (i + conFoto.length) % conFoto.length;
+    const { nombre, lugar, anio, foto } = conFoto[actual];
+    const imagen = visor.querySelector('img');
+    imagen.src = foto;
+    imagen.alt = `Certificado: ${nombre}`;
+    visor.querySelector('p').textContent = [nombre, lugar, anio].filter(Boolean).join(' · ');
+  };
+  for (const boton of visor.querySelectorAll('[data-paso]')) boton.addEventListener('click', () => mostrar(actual + Number(boton.dataset.paso)));
+  // Se cierra con el botón, con Escape o tocando afuera.
+  visor.addEventListener('click', e => { if (e.target === visor || 'cerrar' in e.target.dataset) visor.close(); });
+  visor.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') mostrar(actual + 1);
+    if (e.key === 'ArrowLeft') mostrar(actual - 1);
+  });
+
+  const texto = (etiqueta, contenido, clase = '') => {
+    const nodo = document.createElement(etiqueta);
+    nodo.textContent = contenido;
+    nodo.className = clase;
+    return nodo;
+  };
+  for (const grupo of new Set(CURSOS.map(c => c.grupo))) {
+    const lista = document.createElement('ul');
+    lista.className = 'cursos';
+    lista.append(...CURSOS.filter(c => c.grupo === grupo).map(curso => {
+      const renglon = document.createElement('li');
+      const tarjeta = document.createElement(curso.foto ? 'button' : 'div');
+      tarjeta.className = 'curso';
+      if (curso.foto) {
+        const imagen = new Image(1500, 1040);
+        imagen.loading = 'lazy';
+        imagen.src = curso.foto;
+        imagen.alt = 'Ver certificado:';
+        tarjeta.type = 'button';
+        tarjeta.append(imagen);
+        tarjeta.addEventListener('click', () => { mostrar(conFoto.indexOf(curso)); visor.showModal(); });
+      }
+      tarjeta.append(texto('span', curso.anio, 'anio'), texto('strong', curso.nombre), texto('span', curso.lugar));
+      renglon.append(tarjeta);
+      return renglon;
+    }));
+    const bloque = document.createElement('div');
+    bloque.className = 'grupo';
+    bloque.append(texto('h3', grupo), lista);
+    buscar('lista-cursos').append(bloque);
   }
-  return renglon;
-}));
+}
 
 // 1) Fondo de toda la página: una red de puntos conectados, como las neuronas de una IA.
 //    Los puntos cercanos se unen al mouse o al dedo. Al tocar, sale una onda que los empuja.
@@ -283,7 +321,7 @@ if (!sinMovimiento && matchMedia('(hover: hover)').matches) {
   const luz = document.createElement('div');
   luz.className = 'luz';
   document.body.append(luz);
-  const tarjetas = document.querySelectorAll('article, .terminal, .iconos button');
+  const tarjetas = document.querySelectorAll('article, .terminal, .iconos button, .curso');
   let ultimo = null;
   const mover = () => {
     luz.style.transform = `translate(${ultimo.clientX}px, ${ultimo.clientY}px)`;
