@@ -183,9 +183,10 @@ dd { font-size: 14px; color: var(--suave); }
 .iconos svg { width: 38px; height: 38px; fill: var(--rosa); }
 .iconos b { height: 38px; font-size: 25px; line-height: 38px; color: var(--naranja); }
 
-footer { padding-block: clamp(52px, 7vw, 92px); background: linear-gradient(100deg, #7d1f54, #8a431c); }
-footer h2 { margin-bottom: 16px; }
-footer a { overflow-wrap: anywhere; display: inline-block; padding: 6px 0; font-size: clamp(20px, 3vw, 30px); font-weight: 600; }
+footer { padding-block: 26px; background: linear-gradient(100deg, #7d1f54, #8a431c); }
+footer h2 { margin-bottom: 6px; font-size: 24px; }
+footer a { display: inline-block; padding: 4px 0; overflow-wrap: anywhere; font-size: 16px; font-weight: 600; }
+footer p { font-size: 15px; }
 
 @media (max-width: 860px) {
   header, .proyecto, #simulador { grid-template-columns: minmax(0, 1fr); }
