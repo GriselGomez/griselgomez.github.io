@@ -4,7 +4,8 @@ const buscar = id => document.getElementById(id);
 const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // 0) Cursos: arma las tarjetas con lo que está en datos.js. Las que tienen foto se abren en grande.
-{
+//    Si el navegador guardó una página anterior, sin esta sección, se saltea y lo demás sigue andando.
+if (buscar('visor') && buscar('lista-cursos')) {
   const visor = buscar('visor');
   const conFoto = CURSOS.filter(c => c.foto);
   let actual = 0;

@@ -7,7 +7,8 @@
 <title>Griselda E. Gómez, portafolio</title>
 <meta name="description" content="Trabajos de Griselda E. Gómez, estudiante de Analista y Diseñador de Software en la FAEN, Formosa.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Sora:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="estilos.css">
+<!-- El ?v= evita que el navegador mezcle archivos viejos y nuevos. Al cambiar estilos.css o interaccion.js, sumar 1 en los tres. -->
+<link rel="stylesheet" href="estilos.css?v=2">
 </head>
 <body>
 <canvas id="red" aria-hidden="true"></canvas>
@@ -168,7 +169,6 @@
     <div id="lista-cursos"></div>
     <!-- Los cursos se agregan en el archivo datos.js -->
     <p class="otros">También hice cursos de electricidad domiciliaria (2018), split y aire acondicionado (2019) y mecánica de motos (2017).</p>
-    <p class="nota">Tapé mi documento, las firmas y los códigos para cuidar los datos personales.</p>
   </section>
 
   <dialog id="visor" aria-label="Certificado">
@@ -188,7 +188,7 @@
   <p><a href="https://github.com/GriselGomez">github.com/GriselGomez</a></p>
   <p>Formosa, Argentina</p>
 </footer>
-<script src="datos.js"></script>
-<script src="interaccion.js"></script>
+<script src="datos.js?v=2"></script>
+<script src="interaccion.js?v=2"></script>
 </body>
 </html>

@@ -100,8 +100,7 @@ button.curso:hover { transform: translateY(-5px); border-color: var(--rosa); }
 .curso strong, .curso span { padding-inline: 6px; }
 .curso .anio { font-family: 'JetBrains Mono', ui-monospace, monospace; color: var(--naranja); }
 .otros { margin: 28px 0 8px; }
-.otros, .otros + .nota { color: var(--suave); }
-.otros + .nota { font-size: 14px; }
+.otros { color: var(--suave); }
 #visor { width: min(1000px, 94vw); max-width: none; max-height: 94vh; padding: 16px; border: 1px solid var(--rosa); border-radius: 20px; background: var(--tarjeta); color: var(--tinta); }
 #visor::backdrop { background: #08050ce0; }
 #visor img { display: block; width: 100%; height: auto; max-height: 68vh; object-fit: contain; }
